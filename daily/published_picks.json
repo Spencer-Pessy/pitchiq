@@ -1,20 +1,6 @@
 {
   "version": 1,
-  "pending": [
-    {
-      "id": "555104",
-      "h": "Coritiba",
-      "a": "Flamengo",
-      "comp": "Campeonato Brasileiro Série A",
-      "utc": "2026-11-29T19:00:00Z",
-      "p": {
-        "ph": 0.1249,
-        "pd": 0.2077,
-        "pa": 0.6673
-      },
-      "pick_index": 2
-    }
-  ],
+  "pending": [],
   "results": [
     {
       "id": "555083",
@@ -623,6 +609,25 @@
       ],
       "actual_index": 2,
       "correct": true
+    },
+    {
+      "id": "555104",
+      "h": "Coritiba",
+      "a": "Flamengo",
+      "comp": "Campeonato Brasileiro Série A",
+      "utc": "2026-11-29T19:00:00Z",
+      "p": {
+        "ph": 0.1249,
+        "pd": 0.2077,
+        "pa": 0.6673
+      },
+      "pick_index": 2,
+      "final": [
+        2,
+        2
+      ],
+      "actual_index": 1,
+      "correct": false
     }
   ],
   "sent_ids": [
