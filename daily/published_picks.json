@@ -1,6 +1,46 @@
 {
   "version": 1,
-  "pending": [],
+  "pending": [
+    {
+      "id": "555114",
+      "h": "Flamengo",
+      "a": "Chapecoense",
+      "comp": "Campeonato Brasileiro Série A",
+      "utc": "2026-12-03T00:30:00Z",
+      "p": {
+        "ph": 0.8007,
+        "pd": 0.1494,
+        "pa": 0.0499
+      },
+      "pick_index": 0
+    },
+    {
+      "id": "555116",
+      "h": "Palmeiras",
+      "a": "Coritiba",
+      "comp": "Campeonato Brasileiro Série A",
+      "utc": "2026-12-03T00:30:00Z",
+      "p": {
+        "ph": 0.7334,
+        "pd": 0.1835,
+        "pa": 0.0832
+      },
+      "pick_index": 0
+    },
+    {
+      "id": "560665",
+      "h": "Chelsea",
+      "a": "Crystal Palace",
+      "comp": "Premier League",
+      "utc": "2026-12-02T19:30:00Z",
+      "p": {
+        "ph": 0.6735,
+        "pd": 0.1945,
+        "pa": 0.132
+      },
+      "pick_index": 0
+    }
+  ],
   "results": [
     {
       "id": "555083",
@@ -663,6 +703,9 @@
     "564765",
     "558512",
     "555104",
-    "558822"
+    "558822",
+    "555114",
+    "555116",
+    "560665"
   ]
 }
