@@ -7,7 +7,8 @@ on:
       - "pipeline_watchdog.py"
       - "test_pipeline_watchdog.py"
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
+    # Keep the watchdog registered on the default branch at a steady ten-minute cadence.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   actions: write
