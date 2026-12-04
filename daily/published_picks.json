@@ -2,19 +2,6 @@
   "version": 1,
   "pending": [
     {
-      "id": "565882",
-      "h": "Bayern",
-      "a": "SC Paderborn",
-      "comp": "Bundesliga",
-      "utc": "2026-12-04T19:30:00Z",
-      "p": {
-        "ph": 0.7759,
-        "pd": 0.1476,
-        "pa": 0.0765
-      },
-      "pick_index": 0
-    },
-    {
       "id": "564773",
       "h": "Barça",
       "a": "Celta",
@@ -722,6 +709,25 @@
       "final": [
         2,
         1
+      ],
+      "actual_index": 0,
+      "correct": true
+    },
+    {
+      "id": "565882",
+      "h": "Bayern",
+      "a": "SC Paderborn",
+      "comp": "Bundesliga",
+      "utc": "2026-12-04T19:30:00Z",
+      "p": {
+        "ph": 0.7759,
+        "pd": 0.1476,
+        "pa": 0.0765
+      },
+      "pick_index": 0,
+      "final": [
+        1,
+        0
       ],
       "actual_index": 0,
       "correct": true
