@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T10:15:38.252444+00:00",
+  "checked_at": "2026-12-04T13:57:33.521714+00:00",
   "overall": "degraded",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
   "workflows": [
     {
       "workflow": "telegram.yml",
-      "status": "healthy",
+      "status": "stale",
       "last_scheduled_run": {
         "id": 47082518424,
         "event": "schedule",
@@ -23,29 +23,29 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 1450,
+      "age_minutes": 1672,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
     {
       "workflow": "telegram-news.yml",
-      "status": "stale",
+      "status": "healthy",
       "last_scheduled_run": {
-        "id": 47243604662,
+        "id": 47348798429,
         "event": "schedule",
-        "created_at": "2026-12-04T01:27:22Z",
+        "created_at": "2026-12-04T13:56:56Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_refresh_trigger_run": null,
       "last_execution": {
-        "id": 47243604662,
+        "id": 47348798429,
         "event": "schedule",
-        "created_at": "2026-12-04T01:27:22Z",
+        "created_at": "2026-12-04T13:56:56Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 528,
+      "age_minutes": 0,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
@@ -60,20 +60,20 @@
         "conclusion": "success"
       },
       "last_refresh_trigger_run": {
-        "id": 47301681766,
+        "id": 47319402986,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-04T08:54:50Z",
+        "created_at": "2026-12-04T10:48:46Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_execution": {
-        "id": 47301681766,
+        "id": 47319402986,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-04T08:54:50Z",
+        "created_at": "2026-12-04T10:48:46Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 80,
+      "age_minutes": 188,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
