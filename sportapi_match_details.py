@@ -220,9 +220,11 @@ def build_match_details(data, previous, fetch_json, now=None,
         }
         fetched += 1
 
+    cache_changed = cache != old_matches
+    report_updated = now.isoformat() if cache_changed else previous.get("updated") or now.isoformat()
     return {
         "provider": "SportAPI",
-        "updated": now.isoformat(),
+        "updated": report_updated,
         "matches": cache,
     }, {
         "completed_candidates": len(candidates),
