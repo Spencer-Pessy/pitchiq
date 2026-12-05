@@ -79,6 +79,10 @@ async function main() {
   assert.deepEqual(fallback, {fixtures: []});
 
 
+  const detailsFallback = await requestData({networkError: new Error("offline"), path: "/pitchiq/details.json"});
+  assert.equal(detailsFallback.response.status, 200, "missing match details should return safe JSON");
+  assert.deepEqual(await detailsFallback.response.json(), {provider: "SportAPI", updated: null, matches: {}});
+
   const liveFallback = await requestData({networkError: new Error("offline"), path: "/pitchiq/live.json"});
   assert.equal(liveFallback.response.status, 200, "missing live snapshot should return safe JSON");
   assert.deepEqual(await liveFallback.response.json(), {provider: "SportAPI", updated: null, count: 0, matches: []});
