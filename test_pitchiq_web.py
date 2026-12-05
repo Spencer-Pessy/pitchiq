@@ -340,6 +340,25 @@ class OddsFreshnessWebTests(unittest.TestCase):
         self.assertIn("Only snapshots with a known capture timestamp no later than the original forecast are included", source)
 
 class PublishedPicksResultsWebTests(unittest.TestCase):
+    def test_completed_match_detail_loads_verified_events_and_statistics(self):
+        source = Path("index.html").read_text(encoding="utf-8")
+        self.assertIn("fetch('details.json?'+Date.now())", source)
+        self.assertIn("MATCH_DETAILS=matchDetails||{matches:{}}", source)
+        self.assertIn("function matchEventsMarkup(f)", source)
+        self.assertIn("function matchStatsMarkup(f)", source)
+        self.assertIn("events_available!==true", source)
+        self.assertIn("stats_available!==true", source)
+        self.assertIn("Source: SportAPI", source)
+        self.assertIn("${isDone?matchEventsMarkup(f)+matchStatsMarkup(f):''}", source)
+
+    def test_older_published_results_open_a_standalone_match_detail(self):
+        source = Path("index.html").read_text(encoding="utf-8")
+        self.assertIn("if(!sel&&tab==='done')", source)
+        self.assertIn("publishedResultDetail(published)", source)
+        self.assertIn("function publishedResultDetail(r)", source)
+        self.assertIn("These are the original probabilities saved with the published selection", source)
+
+
     def test_settled_results_cards_are_buttons_linked_to_fixture_ids(self):
         source = Path("index.html").read_text(encoding="utf-8")
         self.assertIn('type="button" class="card results-card', source)
