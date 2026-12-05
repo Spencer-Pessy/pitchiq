@@ -313,7 +313,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 const $=s=>document.querySelector(s);
 // Escape all external feed text before inserting it into HTML templates.
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D=null,P={},I={fixtures:[]},IR={teams:[]},Q={results:[]},LIVE={matches:[]},tab='up',comp='all',sel=null,playerSort='goals',intlGender='all',intlCompetition='all',intlQuery='';
+let D=null,P={},I={fixtures:[]},IR={teams:[]},Q={results:[]},LIVE={matches:[]},MATCH_DETAILS={matches:{}},tab='up',comp='all',sel=null,playerSort='goals',intlGender='all',intlCompetition='all',intlQuery='';
 function pitchRoute(){return {pitchiq:true,tab,matchId:sel?String(sel.id):null}}
 function pitchPush(){history.pushState(pitchRoute(),'')}
 function pitchBack(fallback){if(history.state&&history.state.pitchiq&&history.length>1)history.back();else fallback()}
@@ -699,7 +699,7 @@ function bind(){document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
  const ig=$('#intlGender');if(ig)ig.onchange=e=>{intlGender=e.target.value;list()};
  const ic=$('#intlCompetition');if(ic)ic.onchange=e=>{intlCompetition=e.target.value;list()};
  const iq=$('#intlSearch');if(iq)iq.oninput=e=>{const start=e.target.selectionStart,end=e.target.selectionEnd;intlQuery=e.target.value;international();const next=$('#intlSearch');if(next){next.focus();next.setSelectionRange(start,end)}};
- document.querySelectorAll('button.card').forEach(b=>b.onclick=()=>{const source=tab=='intl'?(I.fixtures||[]):D.matches;sel=source.find(x=>String(x.id)==b.dataset.id);if(!sel)return;sel.odds=sel.odds||null;pitchPush();if(tab==='intl'){internationalDetail();return}detail()});}
+ document.querySelectorAll('button.card').forEach(b=>b.onclick=()=>{const source=tab=='intl'?(I.fixtures||[]):D.matches;sel=source.find(x=>String(x.id)==b.dataset.id);if(!sel&&tab==='done'){const published=(Q.results||[]).find(x=>String(x.id)===String(b.dataset.id));if(published){sel={id:published.id};pitchPush();publishedResultDetail(published);return}}if(!sel)return;sel.odds=sel.odds||null;pitchPush();if(tab==='intl'){internationalDetail();return}detail()});}
 let pk='conf';
 function picks(){
  const lim=Date.now()+36*3600e3;
@@ -830,6 +830,39 @@ function list(){
 const fld=[['gf','Goals scored / game'],['ga','Goals conceded / game'],['elo','Rating (Elo)'],['form','Last 5 (W D L)'],['out','Key players out']];
 function marketSnapshotFresh(value){const t=Date.parse(value||''),age=Date.now()-t;return Number.isFinite(t)&&age>=0&&age<=36*3600e3}
 function historicalMarketSnapshotValid(forecast){if(!forecast||typeof forecast!=='object')return false;const kickoff=Date.parse(forecast.utc||''),made=Date.parse(forecast.made||''),oddsAt=Date.parse(forecast.odds_updated||'');return Number.isFinite(kickoff)&&Number.isFinite(made)&&Number.isFinite(oddsAt)&&oddsAt<=made&&made<=kickoff}
+
+function matchEventsMarkup(f){
+ const row=(MATCH_DETAILS?.matches||{})[String(f.id)];
+ if(!row||row.events_available!==true)return '<section class="panel goal-panel"><h2>⚽ Goals & match events</h2><p class="note">Verified event details are not available for this match yet. We do not guess goal scorers.</p></section>';
+ const events=Array.isArray(row.events)?row.events:[];
+ if(!events.length)return '<section class="panel goal-panel"><h2>⚽ Goals & match events</h2><p class="note">No goal or card events were recorded by the provider for this match.</p></section>';
+ const label={goal:'GOAL',assist:'ASSIST',yellow_card:'YELLOW CARD',red_card:'RED CARD',substitution:'SUBSTITUTION',penalty_missed:'MISSED PENALTY',own_goal:'OWN GOAL'};
+ const icon={goal:'⚽',assist:'A',yellow_card:'🟨',red_card:'🟥',substitution:'↔',penalty_missed:'⚽',own_goal:'⚽'};
+ return '<section class="panel goal-panel"><h2>⚽ Goals & match events</h2>'+events.map(e=>{
+  const type=String(e.type||'event').toLowerCase(),side=e.side==='home'?f.h:f.a;
+  const minute=e.minute?esc(e.minute):'';
+  const info=e.info?' · '+esc(e.info):'';
+  return '<div class="gl"><span>'+esc(icon[type]||'•')+' '+minute+' '+esc(label[type]||type.replace(/_/g,' ').toUpperCase())+'</span><span>'+esc(e.player||'Player unavailable')+' · '+esc(side)+info+'</span></div>';
+ }).join('')+'</section>';
+}
+function matchStatsMarkup(f){
+ const row=(MATCH_DETAILS?.matches||{})[String(f.id)];
+ if(!row||row.stats_available!==true||!row.stats)return '<section class="panel"><h2>Match statistics</h2><p class="note">Verified team statistics are not available for this fixture yet. Missing figures are not shown as zero.</p></section>';
+ const labels=[['shots','Shots'],['shots_on_target','Shots on target'],['total_passes','Total passes'],['pass_accuracy','Pass accuracy'],['fouls','Fouls'],['tackles','Tackles'],['saves','Saves'],['yellow_cards','Yellow cards'],['red_cards','Red cards'],['corners','Corners'],['offsides','Offsides']];
+ const home=row.stats.home||{},away=row.stats.away||{};
+ const value=(obj,key)=>Number.isFinite(Number(obj[key]))&&obj[key]!==null?(key==='pass_accuracy'?Number(obj[key]).toFixed(1)+'%':String(obj[key])):'—';
+ const rows=labels.filter(([key])=>Object.prototype.hasOwnProperty.call(home,key)||Object.prototype.hasOwnProperty.call(away,key));
+ if(!rows.length)return '<section class="panel"><h2>Match statistics</h2><p class="note">The provider did not return comparable statistics for this fixture.</p></section>';
+ return '<section class="panel"><h2>Match statistics</h2><div class="stat"><span>'+esc(f.h)+'</span><b>'+esc(f.a)+'</b></div>'+rows.map(([key,label])=>'<div class="stat"><span>'+esc(label)+'</span><b>'+esc(value(home,key))+' – '+esc(value(away,key))+'</b></div>').join('')+'<p class="note">Source: SportAPI. Figures are shown only when the provider supplies them.</p></section>';
+}
+function publishedResultDetail(r){
+ const date=new Date(r.utc),dateLabel=Number.isNaN(date.getTime())?'Date unavailable':date.toLocaleString();
+ const pick=['Home win: '+r.h,'Draw','Away win: '+r.a][r.pick_index]||'Published selection';
+ const probs=r.p||{},probLabels=[['Home win',probs.ph],['Draw',probs.pd],['Away win',probs.pa]];
+ const probability=probLabels.map(([label,value])=>'<div class="stat"><span>'+label+'</span><b>'+(Number.isFinite(Number(value))?Math.round(Number(value)*100)+'%':'—')+'</b></div>').join('');
+ $('#app').innerHTML=head()+tabsHtml()+'<button class="back" id="bk">← Results</button><section class="match-hero"><div class="match-hero-top"><span class="match-comp">'+esc(r.comp)+'</span><span class="match-status is-done">FULL TIME</span></div><div class="match-scoreboard"><div class="match-side"><h2>'+esc(r.h)+'</h2><span class="side-label">HOME</span></div><div class="match-centre-score"><strong>'+Number(r.final[0])+' <span>–</span> '+Number(r.final[1])+'</strong><span>'+esc(dateLabel)+'</span></div><div class="match-side"><h2>'+esc(r.a)+'</h2><span class="side-label">AWAY</span></div></div><div class="match-hero-foot"><span>Published match result</span><span>PITCH IQ</span></div></section><section class="panel"><h2>Original published pick</h2><div class="stat"><span>Selection</span><b>'+esc(pick)+'</b></div><div class="stat"><span>Outcome</span><b class="'+(r.correct?'ok':'no')+'">'+(r.correct?'Correct':'Missed')+'</b></div>'+probability+'<p class="note">These are the original probabilities saved with the published selection; they have not been recalculated after the match.</p></section>'+matchEventsMarkup(r)+matchStatsMarkup(r);
+ floatBackButton();$('#bk').onclick=()=>pitchBack(()=>{sel=null;tab='done';list()});
+}
 function detail(){
  const f=sel,s=f.s;
  if(!s){
@@ -858,7 +891,7 @@ function detail(){
  <div class="match-side"><div class="team-monogram away-monogram">${esc(String(f.a||'?').trim().slice(0,1).toUpperCase())}</div><h2>${esc(f.a)}</h2><span class="side-label">AWAY</span>${formMarkup(s.a)}</div></div>
  <div class="match-hero-foot"><span>${isStaleLive?'Last live status is unconfirmed':isLive?'Match in progress':isDone?'Final score':'Kick-off · '+esc(kickLabel)}</span><span>POWERED BY PITCH IQ</span></div></section>
  <nav class="match-jump" aria-label="Match sections"><a href="#res">Match preview</a><a href="#h2h">Head to head</a><a href="#team-context">Team context</a></nav>
- ${f.goals&&f.goals.length?`<div class="panel goal-panel"><h2>⚽ Match events</h2>${f.goals.map(g=>`<div class="gl"><span>${g.min?esc(g.min+(g.extra?'+'+g.extra:'')+"′ "):''}${esc(g.scorer||'Goal')}</span><span>${g.assist?'Assist: '+esc(g.assist)+' · ':''}${esc(g.team)}</span></div>`).join('')}</div>`:''}
+ ${isDone?matchEventsMarkup(f)+matchStatsMarkup(f):''}
  <div id="res"></div><div id="h2h">${h2hPanel(f.h,f.a,f.h2h)}</div>
  <section class="panel team-context" id="team-context"><div class="section-eyebrow">TEAM CONTEXT</div><h2>Form & team strength</h2><div class="team-context-grid"><div><b>${esc(f.h)}</b><div class="form-caption">Recent results</div>${formMarkup(s.h)}<div class="stat"><span>Team rating</span><b>${Number(s.h.elo||0).toFixed(0)}</b></div><div class="stat"><span>Recent form sample</span><b>${Number(s.h.form_matches||0)} matches</b></div></div><div><b>${esc(f.a)}</b><div class="form-caption">Recent results</div>${formMarkup(s.a)}<div class="stat"><span>Team rating</span><b>${Number(s.a.elo||0).toFixed(0)}</b></div><div class="stat"><span>Recent form sample</span><b>${Number(s.a.form_matches||0)} matches</b></div></div></div><div class="metric-comparison" aria-label="Team performance comparison"><div class="section-eyebrow">SEASON PERFORMANCE</div>${metricCompare("Goals scored per match",s.h.gf,s.a.gf)}${metricCompare("Goals conceded per match",s.h.ga,s.a.ga)}${metricCompare("Team rating",s.h.elo,s.a.elo)}<p class="note">Bars compare the supplied figures only; they are not a ranking or a separate prediction.</p></div><p class="note">Team ratings and form are model inputs, not official league rankings. Confirmed lineups and live match statistics are not supplied by this view yet; they will appear only when verified data is available.</p></section>
  <details class="panel match-adjustments"><summary>Advanced adjustments & market snapshot</summary><p class="note" style="margin-top:12px">Numbers come from this season’s results, with small samples pulled toward the league average. Adjust inputs for scenario analysis.</p>
@@ -1084,7 +1117,7 @@ async function shareRecord(){
  }
  setInterval(refreshLiveSnapshot,60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveSnapshot()});
- Promise.all([fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('predictions.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('international.json?'+Date.now()).then(r=>r.ok?r.json():{fixtures:[]}).catch(()=>({fixtures:[]})),fetch('international_ratings.json?'+Date.now()).then(r=>r.ok?r.json():{teams:[]}).catch(()=>({teams:[]})),fetch('daily/published_picks.json?'+Date.now()).then(r=>r.ok?r.json():{results:[]}).catch(()=>({results:[]})),fetch('live.json?'+Date.now()).then(r=>r.ok?r.json():{matches:[]}).catch(()=>({matches:[]}))]).then(([d,p,i,ir,q,liveFeed])=>{D=d;P=p;I=i||{fixtures:[]};IR=ir||{teams:[]};Q=q||{results:[]};LIVE=liveFeed||{matches:[]};applyLiveFeed();list()}).catch(()=>{
+ Promise.all([fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('predictions.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('international.json?'+Date.now()).then(r=>r.ok?r.json():{fixtures:[]}).catch(()=>({fixtures:[]})),fetch('international_ratings.json?'+Date.now()).then(r=>r.ok?r.json():{teams:[]}).catch(()=>({teams:[]})),fetch('daily/published_picks.json?'+Date.now()).then(r=>r.ok?r.json():{results:[]}).catch(()=>({results:[]})),fetch('live.json?'+Date.now()).then(r=>r.ok?r.json():{matches:[]}).catch(()=>({matches:[]})),fetch('details.json?'+Date.now()).then(r=>r.ok?r.json():{matches:{}}).catch(()=>({matches:{}}))]).then(([d,p,i,ir,q,liveFeed,matchDetails])=>{D=d;P=p;I=i||{fixtures:[]};IR=ir||{teams:[]};Q=q||{results:[]};LIVE=liveFeed||{matches:[]};MATCH_DETAILS=matchDetails||{matches:{}};applyLiveFeed();list()}).catch(()=>{
  $('#app').innerHTML='<header><h1>Pitch<span>IQ</span></h1></header><p>No data yet. In your GitHub repository, open the Actions tab, choose “Update data” and tap Run workflow. Then reload this page in a minute.</p>';
 });
  async function shareImg(){
