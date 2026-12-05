@@ -340,6 +340,13 @@ class OddsFreshnessWebTests(unittest.TestCase):
         self.assertIn("Only snapshots with a known capture timestamp no later than the original forecast are included", source)
 
 class PublishedPicksResultsWebTests(unittest.TestCase):
+    def test_settled_results_cards_are_buttons_linked_to_fixture_ids(self):
+        source = Path("index.html").read_text(encoding="utf-8")
+        self.assertIn('type="button" class="card results-card', source)
+        self.assertIn('data-id="\'+esc(r.id)+\'"', source)
+        self.assertIn('aria-label="Open match details:', source)
+        self.assertIn("document.querySelectorAll('button.card').forEach", source)
+
     def test_results_tab_shows_only_published_picks_and_keeps_pending_separate(self):
         source = Path("index.html").read_text(encoding="utf-8")
         self.assertIn("fetch('daily/published_picks.json?'", source)
