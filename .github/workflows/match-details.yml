@@ -1,0 +1,67 @@
+name: Refresh completed match details
+on:
+  schedule:
+    - cron: "19 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data.json"
+      - "sportapi_match_details.py"
+      - "test_sportapi_match_details.py"
+      - ".github/workflows/match-details.yml"
+permissions:
+  contents: write
+concurrency:
+  group: pitchiq-match-details
+  cancel-in-progress: false
+jobs:
+  match-details:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate match details code
+        run: |
+          python -m py_compile sportapi_match_details.py test_sportapi_match_details.py
+          python -m unittest -v test_sportapi_match_details
+      - name: Fetch verified completed match events and statistics
+        env:
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
+        run: python sportapi_match_details.py
+      - name: Publish match details cache with safe retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          token="$GH_TOKEN"
+          unset GH_TOKEN
+          cp details.json /tmp/pitchiq-match-details.json
+          git config user.name "pitchiq-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/pitchiq-match-details.json details.json
+            git add details.json
+            if git diff --cached --quiet; then
+              echo "Match details cache unchanged."
+              exit 0
+            fi
+            git commit -m "Refresh completed match details"
+            if git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)" push; then
+              echo "Match details cache published successfully."
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Unable to publish match details after 3 fresh push attempts."
+              exit 1
+            fi
+            echo "Push was rejected; retrying against the latest main branch."
+            sleep 5
+          done
