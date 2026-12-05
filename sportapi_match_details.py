@@ -139,7 +139,7 @@ def _normalize_stats(payload):
 
 
 def build_match_details(data, previous, fetch_json, now=None,
-                        max_fixtures=MAX_FIXTURES_PER_RUN):
+                        max_fixtures=MAX_FIXTURES_PER_RUN, sleep_fn=time.sleep):
     """Return an updated cache and a diagnostic summary; fetch_json(path)->JSON."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None:
@@ -196,12 +196,18 @@ def build_match_details(data, previous, fetch_json, now=None,
 
         provider_id = provider_fixture["id"]
         # Pace detail calls to avoid bursts against the provider's free tier.
-        time.sleep(1)
-        events_payload = fetch_json(f"/fixtures/{provider_id}/events")
-        events_available, events = _normalize_events(events_payload, match.get("score"))
-        time.sleep(1)
-        stats_payload = fetch_json(f"/fixtures/{provider_id}/stats")
-        stats_available, stats = _normalize_stats(stats_payload)
+        try:
+            sleep_fn(1)
+            events_payload = fetch_json(f"/fixtures/{provider_id}/events")
+            events_available, events = _normalize_events(events_payload, match.get("score"))
+        except Exception:
+            events_available, events = False, []
+        try:
+            sleep_fn(1)
+            stats_payload = fetch_json(f"/fixtures/{provider_id}/stats")
+            stats_available, stats = _normalize_stats(stats_payload)
+        except Exception:
+            stats_available, stats = False, None
 
         cache[str(match["id"])] = {
             "provider": "SportAPI",
