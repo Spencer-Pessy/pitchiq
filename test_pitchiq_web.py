@@ -136,7 +136,7 @@ class WebsiteOutputSafetyTests(unittest.TestCase):
         fields = (
             "r.p.comp", "r.p.h", "r.p.a", "x.name", "x.m.comp", "x.m.h", "x.m.a",
             "T[k].name", "r.team", "p.name", "p.team", "m.comp", "m.h", "m.a",
-            "s[k][x]", "f.comp", "f.h", "f.a", "g.scorer", "g.assist", "g.team",
+            "s[k][x]", "f.comp", "f.h", "f.a", "e.player", "e.info", "side", "e.minute",
             "p.n",
         )
         for field in fields:
@@ -583,7 +583,8 @@ class FeedHealthLabelTests(unittest.TestCase):
 class ServiceWorkerLiveDataTests(unittest.TestCase):
     def test_published_pick_ledger_uses_network_first_live_data_cache(self):
         source = Path("sw.js").read_text(encoding="utf-8")
-        self.assertIn("pitchiq-cache-v11", source)
+        self.assertIn("pitchiq-cache-v12", source)
+        self.assertIn("details.json", source)
         self.assertIn("url.pathname.endsWith('/daily/published_picks.json')", source)
         self.assertIn("fetch(request)", source)
         self.assertIn("{version: 1, pending: [], results: [], sent_ids: []}", source)
@@ -857,7 +858,7 @@ class SportAPILiveDisplayTests(unittest.TestCase):
     def test_live_snapshot_is_loaded_without_blocking_the_main_feed(self):
         self.assertIn("fetch('live.json?'+Date.now())", self.html)
         self.assertIn("catch(()=>({matches:[]}))", self.html)
-        self.assertIn("LIVE=liveFeed||{matches:[]};applyLiveFeed();list()", self.html)
+        self.assertIn("LIVE=liveFeed||{matches:[]};MATCH_DETAILS=matchDetails||{matches:{}};applyLiveFeed();list()", self.html)
 
     def test_live_scores_have_a_separate_visible_panel_and_are_escaped(self):
         self.assertIn("function livePanel(){", self.html)
