@@ -8,13 +8,12 @@ on:
     paths:
       - "data.json"
       - "sportapi_match_details.py"
-      - "test_sportapi_match_details.py"
       - ".github/workflows/match-details.yml"
 permissions:
   contents: write
 concurrency:
   group: pitchiq-match-details
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   match-details:
     runs-on: ubuntu-latest
@@ -22,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -47,7 +47,51 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            cp /tmp/pitchiq-match-details.json details.json
+            python - <<'PY'
+            import json
+            from datetime import datetime, timedelta, timezone
+            from pathlib import Path
+
+            generated = json.loads(Path("/tmp/pitchiq-match-details.json").read_text(encoding="utf-8"))
+            try:
+                current = json.loads(Path("details.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                current = {}
+            merged = current.get("matches", {}) if isinstance(current, dict) else {}
+            if not isinstance(merged, dict):
+                merged = {}
+            incoming = generated.get("matches", {}) if isinstance(generated, dict) else {}
+            if not isinstance(incoming, dict):
+                incoming = {}
+            changed = False
+            for key, value in incoming.items():
+                if not isinstance(value, dict):
+                    continue
+                old_value = merged.get(str(key))
+                def parsed(value):
+                    try:
+                        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                        return stamp if stamp.tzinfo else None
+                    except (TypeError, ValueError):
+                        return None
+                new_time = parsed(value.get("checked_at"))
+                old_time = parsed(old_value.get("checked_at")) if isinstance(old_value, dict) else None
+                if old_value is None or (new_time is not None and (old_time is None or new_time > old_time)):
+                    merged[str(key)] = value
+                    changed = True
+            cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+            merged = {
+                key: value for key, value in merged.items()
+                if isinstance(value, dict)
+                and parsed(value.get("checked_at")) is not None
+                and parsed(value.get("checked_at")) >= cutoff
+            }
+            current_updated = parsed(current.get("updated")) if isinstance(current, dict) else None
+            incoming_updated = parsed(generated.get("updated")) if isinstance(generated, dict) else None
+            updated = max((stamp for stamp in (current_updated, incoming_updated) if stamp), default=datetime.now(timezone.utc))
+            report = {"provider": "SportAPI", "updated": updated.isoformat(), "matches": merged}
+            Path("details.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+            PY
             git add details.json
             if git diff --cached --quiet; then
               echo "Match details cache unchanged."
