@@ -151,7 +151,7 @@ class SportAPIMatchDetailsTests(unittest.TestCase):
         self.assertEqual(stats["away"], {"shots": 2, "total_passes": 300})
 
     def test_recent_cache_entry_prevents_duplicate_provider_calls(self):
-        previous = {"matches": {"560676": {
+        previous = {"updated": "2026-12-05T17:00:00+00:00", "matches": {"560676": {
             "checked_at": NOW.isoformat(), "provider_fixture_id": 9001,
             "events_available": True, "events": [], "stats_available": True,
             "stats": {"home": {}, "away": {}},
@@ -163,6 +163,7 @@ class SportAPIMatchDetailsTests(unittest.TestCase):
         )
         self.assertEqual(calls, [])
         self.assertEqual(summary["details_fetched"], 0)
+        self.assertEqual(report["updated"], "2026-12-05T17:00:00+00:00")
         self.assertIn("560676", report["matches"])
 
     def test_run_cap_limits_new_detail_fetches(self):
