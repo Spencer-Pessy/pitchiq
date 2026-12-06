@@ -13,19 +13,6 @@
         "pa": 0.175
       },
       "pick_index": 0
-    },
-    {
-      "id": "558504",
-      "h": "Lazio",
-      "a": "Atalanta",
-      "comp": "Serie A",
-      "utc": "2026-12-06T14:00:00Z",
-      "p": {
-        "ph": 0.5643,
-        "pd": 0.2398,
-        "pa": 0.1959
-      },
-      "pick_index": 0
     }
   ],
   "results": [
@@ -785,6 +772,25 @@
       "final": [
         0,
         0
+      ],
+      "actual_index": 1,
+      "correct": false
+    },
+    {
+      "id": "558504",
+      "h": "Lazio",
+      "a": "Atalanta",
+      "comp": "Serie A",
+      "utc": "2026-12-06T14:00:00Z",
+      "p": {
+        "ph": 0.5643,
+        "pd": 0.2398,
+        "pa": 0.1959
+      },
+      "pick_index": 0,
+      "final": [
+        2,
+        2
       ],
       "actual_index": 1,
       "correct": false
