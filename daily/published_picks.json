@@ -1,20 +1,6 @@
 {
   "version": 1,
-  "pending": [
-    {
-      "id": "558505",
-      "h": "Milan",
-      "a": "Parma",
-      "comp": "Serie A",
-      "utc": "2026-12-06T19:45:00Z",
-      "p": {
-        "ph": 0.6104,
-        "pd": 0.2146,
-        "pa": 0.175
-      },
-      "pick_index": 0
-    }
-  ],
+  "pending": [],
   "results": [
     {
       "id": "555083",
@@ -794,6 +780,25 @@
       ],
       "actual_index": 1,
       "correct": false
+    },
+    {
+      "id": "558505",
+      "h": "Milan",
+      "a": "Parma",
+      "comp": "Serie A",
+      "utc": "2026-12-06T19:45:00Z",
+      "p": {
+        "ph": 0.6104,
+        "pd": 0.2146,
+        "pa": 0.175
+      },
+      "pick_index": 0,
+      "final": [
+        1,
+        0
+      ],
+      "actual_index": 0,
+      "correct": true
     }
   ],
   "sent_ids": [
