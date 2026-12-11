@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-11T02:00:08.300771+00:00",
+  "checked_at": "2026-12-11T03:29:23.262896+00:00",
   "overall": "degraded",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
@@ -23,7 +23,7 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 36,
+      "age_minutes": 125,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
@@ -45,17 +45,17 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 1019,
+      "age_minutes": 1109,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
     {
       "workflow": "telegram-results.yml",
-      "status": "stale",
+      "status": "healthy",
       "last_scheduled_run": {
-        "id": 48516696617,
+        "id": 48706090945,
         "event": "schedule",
-        "created_at": "2026-12-10T09:38:56Z",
+        "created_at": "2026-12-11T03:28:54Z",
         "run_status": "completed",
         "conclusion": "success"
       },
@@ -67,13 +67,13 @@
         "conclusion": "success"
       },
       "last_execution": {
-        "id": 48638466874,
-        "event": "workflow_dispatch",
-        "created_at": "2026-12-10T20:18:52Z",
+        "id": 48706090945,
+        "event": "schedule",
+        "created_at": "2026-12-11T03:28:54Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 341,
+      "age_minutes": 0,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
