@@ -95,6 +95,16 @@ class UpdateRequestPacingTests(unittest.TestCase):
         self.assertIn('if not is_club_competition(m.get("_c")):', self.source)
         self.assertIn('is_club_competition(p.get("code"))', self.source)
 
+    def test_standings_requests_are_limited_to_club_competitions(self):
+        self.assertIn("CLUB_COMPS = [c for c in COMPS if is_club_competition(c)]", self.source)
+        standings_loop = next(
+            node for node in self.tree.body
+            if isinstance(node, ast.For) and ast.unparse(node.iter) == "CLUB_COMPS"
+            and "standings" in ast.unparse(node)
+        )
+        self.assertIn('get(f"/competitions/{c}/standings")', ast.unparse(standings_loop))
+        self.assertIn("merge_standings_tables(previous_tables, fresh_tables, CLUB_COMPS)", self.source)
+
     def test_scheduled_jobs_are_staggered_away_from_hour_boundaries(self):
         update_workflow = Path(".github/workflows/update.yml").read_text(encoding="utf-8")
         odds_workflow = Path(".github/workflows/odds.yml").read_text(encoding="utf-8")
