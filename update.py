@@ -8,6 +8,7 @@ from pitchiq_h2h import normalize_h2h_cache, refresh_h2h_cache, cached_h2h_match
 
 KEY = os.environ["FOOTBALL_DATA_KEY"]
 COMPS = ["PL", "PD", "SA", "BL1", "FL1", "CL", "WC", "EC", "ELC", "DED", "PPL", "BSA"]
+CLUB_COMPS = [c for c in COMPS if is_club_competition(c)]
 BASE = "https://api.football-data.org/v4"
 
 
@@ -85,7 +86,7 @@ except (OSError, ValueError, TypeError):
     previous_tables = {}
 fresh_tables = {}
 standings_failed = []
-for c in COMPS:
+for c in CLUB_COMPS:
     d = get(f"/competitions/{c}/standings")
     if not d or not isinstance(d.get("standings"), list):
         standings_failed.append(c)
@@ -107,7 +108,7 @@ for c in COMPS:
              **player_rate_stats(x.get("goals"), x.get("assists"), x.get("playedMatches"))}
             for x in sc.get("scorers", [])]
 
-tables = merge_standings_tables(previous_tables, fresh_tables, COMPS)
+tables = merge_standings_tables(previous_tables, fresh_tables, CLUB_COMPS)
 standings_stale = sorted(set(tables) - set(fresh_tables))
 
 
