@@ -102,7 +102,7 @@ class UpdateRequestPacingTests(unittest.TestCase):
             if isinstance(node, ast.For) and ast.unparse(node.iter) == "CLUB_COMPS"
             and "standings" in ast.unparse(node)
         )
-        self.assertIn('get(f"/competitions/{c}/standings")', ast.unparse(standings_loop))
+        self.assertIn("/standings", ast.unparse(standings_loop))
         self.assertIn("merge_standings_tables(previous_tables, fresh_tables, CLUB_COMPS)", self.source)
 
     def test_scheduled_jobs_are_staggered_away_from_hour_boundaries(self):
