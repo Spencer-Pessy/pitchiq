@@ -1,46 +1,6 @@
 {
   "version": 1,
-  "pending": [
-    {
-      "id": "558496",
-      "h": "Juventus",
-      "a": "Monza",
-      "comp": "Serie A",
-      "utc": "2026-12-14T19:45:00Z",
-      "p": {
-        "ph": 0.5809,
-        "pd": 0.2366,
-        "pa": 0.1825
-      },
-      "pick_index": 0
-    },
-    {
-      "id": "567381",
-      "h": "SL Benfica",
-      "a": "Braga",
-      "comp": "Primeira Liga",
-      "utc": "2026-12-14T20:15:00Z",
-      "p": {
-        "ph": 0.4852,
-        "pd": 0.2929,
-        "pa": 0.2219
-      },
-      "pick_index": 0
-    },
-    {
-      "id": "558497",
-      "h": "Atalanta",
-      "a": "Genoa",
-      "comp": "Serie A",
-      "utc": "2026-12-14T17:30:00Z",
-      "p": {
-        "ph": 0.4229,
-        "pd": 0.2693,
-        "pa": 0.3078
-      },
-      "pick_index": 0
-    }
-  ],
+  "pending": [],
   "results": [
     {
       "id": "555083",
@@ -835,6 +795,63 @@
       "pick_index": 0,
       "final": [
         1,
+        0
+      ],
+      "actual_index": 0,
+      "correct": true
+    },
+    {
+      "id": "558496",
+      "h": "Juventus",
+      "a": "Monza",
+      "comp": "Serie A",
+      "utc": "2026-12-14T19:45:00Z",
+      "p": {
+        "ph": 0.5809,
+        "pd": 0.2366,
+        "pa": 0.1825
+      },
+      "pick_index": 0,
+      "final": [
+        1,
+        2
+      ],
+      "actual_index": 2,
+      "correct": false
+    },
+    {
+      "id": "567381",
+      "h": "SL Benfica",
+      "a": "Braga",
+      "comp": "Primeira Liga",
+      "utc": "2026-12-14T20:15:00Z",
+      "p": {
+        "ph": 0.4852,
+        "pd": 0.2929,
+        "pa": 0.2219
+      },
+      "pick_index": 0,
+      "final": [
+        3,
+        2
+      ],
+      "actual_index": 0,
+      "correct": true
+    },
+    {
+      "id": "558497",
+      "h": "Atalanta",
+      "a": "Genoa",
+      "comp": "Serie A",
+      "utc": "2026-12-14T17:30:00Z",
+      "p": {
+        "ph": 0.4229,
+        "pd": 0.2693,
+        "pa": 0.3078
+      },
+      "pick_index": 0,
+      "final": [
+        3,
         0
       ],
       "actual_index": 0,
