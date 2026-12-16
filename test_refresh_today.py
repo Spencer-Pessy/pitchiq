@@ -104,6 +104,26 @@ class DailyRefreshMergeTests(unittest.TestCase):
         self.assertEqual(report["matched"], 0)
         self.assertIsNone(self.predictions["123"]["final"])
 
+    def test_no_match_changes_do_not_advance_published_timestamp(self):
+        self.data["today_matches_updated"] = "2026-12-16T08:00:00+00:00"
+        self.data["today_matches_date"] = "2026-12-16"
+        fixture = {
+            "id": 123, "utcDate": "2026-12-16T11:00:00Z", "status": "SCHEDULED",
+            "score": {"fullTime": {"home": None, "away": None}},
+        }
+        report = apply_daily_updates(
+            self.data, self.predictions, self.evaluation, [fixture], now=self.now
+        )
+        self.assertEqual(report["changed"], 0)
+        self.assertEqual(self.data["today_matches_updated"], "2026-12-16T08:00:00+00:00")
+
+    def test_empty_day_does_not_create_a_refresh_commit_marker(self):
+        report = apply_daily_updates(
+            self.data, self.predictions, self.evaluation, [], now=self.now
+        )
+        self.assertEqual(report["changed"], 0)
+        self.assertNotIn("today_matches_updated", self.data)
+
 
 if __name__ == "__main__":
     unittest.main()
