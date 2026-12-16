@@ -1,0 +1,67 @@
+name: Refresh today's club matches
+on:
+  push:
+    branches: [main]
+    paths:
+      - refresh_today.py
+      - test_refresh_today.py
+      - pitchiq_data.py
+      - .github/workflows/refresh-today.yml
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  # Serialize writes with the full updater because both safely merge the same ledgers.
+  group: pitchiq-update-data
+  cancel-in-progress: false
+jobs:
+  refresh-today:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate and test daily refresh
+        run: |
+          python -m py_compile refresh_today.py test_refresh_today.py pitchiq_data.py
+          python -m unittest -v test_refresh_today test_pitchiq_data
+      - name: Refresh today's fixtures and results only
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+        run: python refresh_today.py
+      - name: Publish daily match updates safely
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          token="$GH_TOKEN"
+          unset GH_TOKEN
+          git config user.name "pitchiq-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data.json predictions.json model_evaluation.json
+          if git diff --cached --quiet; then
+            echo "Today's match snapshot is unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh today's club matches"
+          for attempt in 1 2 3; do
+            if git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)" push origin HEAD:main; then
+              echo "Today's match updates published successfully."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; rebasing on the latest main."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Could not safely rebase daily match updates; no overwrite attempted."
+              exit 1
+            fi
+          done
+          echo "Unable to publish today's match updates after 3 attempts."
+          exit 1
