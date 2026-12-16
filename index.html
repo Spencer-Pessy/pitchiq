@@ -808,7 +808,7 @@ function list(){
  if(tab=='tab')return tables();
  const ms=D.matches.filter(m=>(comp=='all'||m.code==comp)&&(tab=='up'?m.status!='FINISHED'&&!staleLive(m):m.status=='FINISHED'));
  if(tab!='up')ms.reverse();
- const codes=[...new Map(D.matches.map(m=>[m.code,m.comp]))];
+ const codes=[...new Map([...Object.entries(D.tables||{}).map(([code,table])=>[code,table.name||code]),...D.matches.map(m=>[m.code,m.comp])])];
  let html=tab=='done'?publishedResultsHtml():tab=='up'?livePanel():'',last='';
  if(tab=='up'&&ms.length)html+='<div class="fixture-grid">';
  for(const m of ms){
