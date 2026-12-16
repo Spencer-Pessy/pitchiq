@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from refresh_today import apply_daily_updates, daily_date_window
+from refresh_today import apply_daily_updates, daily_date_window, validate_today_matches
 
 
 class DailyRefreshWindowTests(unittest.TestCase):
@@ -18,6 +18,25 @@ class DailyRefreshWindowTests(unittest.TestCase):
     def test_rejects_naive_datetime(self):
         with self.assertRaises(ValueError):
             daily_date_window(datetime(2026, 12, 16, 10, 0))
+
+    def test_combined_response_accepts_only_configured_club_competitions(self):
+        fixture = {
+            "id": 123,
+            "utcDate": "2026-12-16T11:00:00Z",
+            "status": "SCHEDULED",
+            "competition": {"code": "PL", "name": "Premier League"},
+            "homeTeam": {"id": 1, "name": "Home FC"},
+            "awayTeam": {"id": 2, "name": "Away FC"},
+            "score": {"fullTime": {"home": None, "away": None}},
+        }
+        self.assertEqual(validate_today_matches({"matches": [fixture]}), [fixture])
+        fixture["competition"] = {"code": "WC", "name": "World Cup"}
+        with self.assertRaises(ValueError):
+            validate_today_matches({"matches": [fixture]})
+
+    def test_combined_response_rejects_missing_match_list(self):
+        with self.assertRaises(ValueError):
+            validate_today_matches({})
 
 
 class DailyRefreshMergeTests(unittest.TestCase):
