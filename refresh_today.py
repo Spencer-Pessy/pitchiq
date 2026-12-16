@@ -43,20 +43,44 @@ def _pace_request():
     _last_request_at = time.monotonic()
 
 
-def fetch_competition_day(code, date_from, date_to, token):
-    query = urllib.parse.urlencode({"dateFrom": date_from, "dateTo": date_to})
-    url = f"{BASE}/competitions/{code}/matches?{query}"
-    request = urllib.request.Request(url, headers={"X-Auth-Token": token})
+def validate_today_matches(payload):
+    """Validate a combined date-filtered response across the configured club leagues."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
+        raise ValueError("combined match response must contain a matches list")
+    validated = []
+    for index, fixture in enumerate(payload["matches"]):
+        competition = fixture.get("competition") if isinstance(fixture, dict) else None
+        code = competition.get("code") if isinstance(competition, dict) else None
+        if code not in COMPS:
+            raise ValueError(f"match {index} has an unknown or non-club competition code")
+        if not isinstance(competition.get("name"), str) or not competition["name"].strip():
+            raise ValueError(f"match {index} has no competition name")
+        validate_competition_fixtures(
+            {"competition": {"name": competition["name"]}, "matches": [fixture]}, code
+        )
+        validated.append(fixture)
+    return validated
+
+
+def fetch_day_fixtures(date_from, date_to, token):
+    """Fetch today's matches for all supported club competitions in one API call."""
+    query = urllib.parse.urlencode({
+        "competitions": ",".join(COMPS),
+        "dateFrom": date_from,
+        "dateTo": date_to,
+    })
+    request = urllib.request.Request(
+        f"{BASE}/matches?{query}", headers={"X-Auth-Token": token}
+    )
     last_error = None
     for attempt in range(3):
         _pace_request()
         try:
-            with urllib.request.urlopen(request, timeout=25) as response:
+            with urllib.request.urlopen(request, timeout=30) as response:
                 payload = json.load(response)
-            rows = validate_competition_fixtures(payload, code)
-            return rows
+            return validate_today_matches(payload)
         except urllib.error.HTTPError as error:
-            last_error = f"HTTP {error.code} for {code}"
+            last_error = f"HTTP {error.code} for today's club matches"
             if error.code == 429:
                 time.sleep(65)
             elif error.code >= 500:
@@ -64,10 +88,9 @@ def fetch_competition_day(code, date_from, date_to, token):
             else:
                 raise RuntimeError(last_error) from None
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-            last_error = f"{type(error).__name__} for {code}: {error}"
+            last_error = f"{type(error).__name__}: {error}"
             time.sleep(5 * (attempt + 1))
-    raise RuntimeError(f"Could not refresh {code} after 3 attempts: {last_error}")
-
+    raise RuntimeError(f"Could not refresh today's club matches after 3 attempts: {last_error}")
 
 def _score_pair(fixture):
     score = fixture.get("score")
@@ -156,13 +179,8 @@ def main():
     if not token:
         raise RuntimeError("FOOTBALL_DATA_KEY is required")
     date_from, date_to, utc_start, utc_end, local_day = daily_date_window()
-    all_fixtures = []
-    # Fetch every configured competition before touching any published file.
-    for code in COMPS:
-        rows = fetch_competition_day(code, date_from, date_to, token)
-        for fixture in rows:
-            fixture["_pitchiq_code"] = code
-        all_fixtures.extend(rows)
+    # One date-filtered provider request covers all subscribed club competitions.
+    all_fixtures = fetch_day_fixtures(date_from, date_to, token)
 
     data = _load_json("data.json")
     predictions = _load_json("predictions.json")
