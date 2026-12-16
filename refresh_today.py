@@ -114,6 +114,7 @@ def apply_daily_updates(data, predictions, evaluation, fixtures, now=None,
     existing = {str(row.get("id")): row for row in data.get("matches", [])
                 if isinstance(row, dict) and row.get("id") is not None}
     matched = 0
+    changed = 0
     finished = 0
     unmatched = 0
 
@@ -136,26 +137,37 @@ def apply_daily_updates(data, predictions, evaluation, fixtures, now=None,
             unmatched += 1
             continue
 
-        row["status"] = fixture.get("status", row.get("status"))
-        row["utc"] = kickoff.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-        row["score"] = _score_pair(fixture)
+        new_status = fixture.get("status", row.get("status"))
+        new_utc = kickoff.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        new_score = _score_pair(fixture)
+        if (row.get("status") != new_status or row.get("utc") != new_utc
+                or row.get("score") != new_score):
+            changed += 1
+        row["status"] = new_status
+        row["utc"] = new_utc
+        row["score"] = new_score
         matched += 1
 
-        score = _score_pair(fixture)
-        if row["status"] == "FINISHED" and score is not None:
+        if new_status == "FINISHED" and new_score is not None:
             finished += 1
             for ledger in (predictions, evaluation):
                 record = ledger.get(key)
-                if isinstance(record, dict):
+                if isinstance(record, dict) and record.get("final") != new_score:
                     # Only the result may change. The saved probability, inputs,
                     # and original forecast timestamp remain untouched.
-                    record["final"] = list(score)
+                    record["final"] = list(new_score)
+                    changed += 1
 
-    data["today_matches_updated"] = now.astimezone(timezone.utc).isoformat()
-    data["today_matches_date"] = local_day
-    data["today_matches_source"] = "football-data.org"
-    return {"matched": matched, "finished": finished, "unmatched_new": unmatched}
-
+    # Avoid a repository commit every five minutes when no fixture changed.
+    # The last successful data-change time remains honest and useful.
+    if changed:
+        data["today_matches_updated"] = now.astimezone(timezone.utc).isoformat()
+        data["today_matches_date"] = local_day
+        data["today_matches_source"] = "football-data.org"
+    return {
+        "matched": matched, "changed": changed, "finished": finished,
+        "unmatched_new": unmatched,
+    }
 
 def _load_json(path):
     try:
