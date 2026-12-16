@@ -101,7 +101,7 @@ Third-party free quotas, endpoints, and coverage can change. Recheck terms and q
 ## 6.1 Published-data watchdog and recovery
 
 - `pipeline_watchdog.py` checks the committed timestamps in `data.json` and `live.json`; it makes no football-provider requests and therefore consumes no football API quota.
-- The `PitchIQ pipeline watchdog` has its own ten-minute schedule and can be manually dispatched. Both the main data and live-score workflows explicitly dispatch the watchdog after a successful refresh; recovery does not depend on GitHub's `workflow_run` event being delivered. If the main data snapshot is older than 90 minutes, it dispatches the existing `update.yml` workflow. If the live snapshot is older than 20 minutes, it dispatches the existing `live-scores.yml` workflow.
+- The `PitchIQ pipeline watchdog` has its own ten-minute schedule and can be manually dispatched. Both the main data and live-score workflows explicitly dispatch the watchdog after a successful refresh; recovery does not depend on GitHub's `workflow_run` event being delivered. If the main data snapshot is older than 90 minutes, it dispatches the existing `update.yml` workflow. If the live snapshot is older than 20 minutes, it dispatches the existing `live-scores.yml` workflow. The separate `refresh-today.yml` job refreshes only Qatar's current calendar day's club matches every five minutes; it does not update the full-feed `updated` timestamp, so it cannot mask a stale full-season/history refresh.
 - A successful main data refresh therefore checks the live snapshot and starts a live refresh when needed; a successful live refresh checks the main data snapshot. The cycle stops once both snapshots are fresh. The live workflow keeps its ten-minute schedule, and its publication step retries Git push conflicts up to three times while reusing the same provider response, avoiding extra SportAPI requests for publication retries.
 - Before dispatching, the watchdog checks for an active run and applies a per-feed cooldown (20 minutes for club data, 15 minutes for live scores) to prevent duplicate jobs or API usage. A failed recovery can be retried after the cooldown.
 - The watchdog reports each snapshot's age and whether recovery was dispatched, already running, or held by cooldown. It does not claim that a dispatch succeeded; the corresponding refresh workflow must complete and publish a newer valid snapshot.
@@ -112,8 +112,9 @@ Third-party free quotas, endpoints, and coverage can change. Recheck terms and q
 
 The enabled GitHub Actions workflows provide the recurring data and publishing operations:
 
-- Club data refresh: every 30 minutes.
-- SportAPI live-score refresh: every 10 minutes, one request per run; additionally refresh after each successful club-data workflow completion as a fallback. The website ignores live snapshots older than 20 minutes and marks the primary club feed delayed after 90 minutes.
+- Today's club match statuses and results: every five minutes, using date-filtered requests for the current Qatar calendar day only. This narrow job updates known fixtures and settles existing forecast records without recalculating probabilities; new same-day fixtures without saved model inputs wait for the full updater.
+- Full club fixture/history, standings, team-form and model-input refresh: every 30 minutes.
+- SportAPI live-score overlay refresh: every 10 minutes, one request per run; additionally refresh after each successful club-data workflow completion as a fallback. The website ignores live snapshots older than 20 minutes and marks the primary club feed delayed after 90 minutes.
 - International fixtures: every six hours.
 - Odds snapshot: once daily, subject to explicit free-tier confirmation and secret availability.
 - Telegram picks: daily at 08:00 UTC, only when eligible unpublished club fixtures exist within the next 36 hours; the daily publisher may post up to three eligible club forecasts.
