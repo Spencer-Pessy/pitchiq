@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T14:51:41.710405+00:00",
-  "overall": "degraded",
+  "checked_at": "2026-12-18T15:18:40.328522+00:00",
+  "overall": "healthy",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
   "workflows": [
@@ -23,29 +23,29 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 0,
+      "age_minutes": 27,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
     {
       "workflow": "telegram-news.yml",
-      "status": "stale",
+      "status": "healthy",
       "last_scheduled_run": {
-        "id": 50235600669,
+        "id": 50324855786,
         "event": "schedule",
-        "created_at": "2026-12-18T05:53:03Z",
+        "created_at": "2026-12-18T15:18:07Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_refresh_trigger_run": null,
       "last_execution": {
-        "id": 50235600669,
+        "id": 50324855786,
         "event": "schedule",
-        "created_at": "2026-12-18T05:53:03Z",
+        "created_at": "2026-12-18T15:18:07Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 538,
+      "age_minutes": 0,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
@@ -60,20 +60,20 @@
         "conclusion": "success"
       },
       "last_refresh_trigger_run": {
-        "id": 50296591733,
+        "id": 50323948311,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-18T12:36:18Z",
+        "created_at": "2026-12-18T15:13:20Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_execution": {
-        "id": 50309254442,
-        "event": "schedule",
-        "created_at": "2026-12-18T13:53:00Z",
+        "id": 50323948311,
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-18T15:13:20Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 58,
+      "age_minutes": 5,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
