@@ -39,6 +39,45 @@
         "pa": 0.0997
       },
       "pick_index": 0
+    },
+    {
+      "id": "560693",
+      "h": "Brighton Hove",
+      "a": "Ipswich Town",
+      "comp": "Premier League",
+      "utc": "2026-12-20T14:00:00Z",
+      "p": {
+        "ph": 0.7918,
+        "pd": 0.1367,
+        "pa": 0.0714
+      },
+      "pick_index": 0
+    },
+    {
+      "id": "560699",
+      "h": "Arsenal",
+      "a": "Man United",
+      "comp": "Premier League",
+      "utc": "2026-12-20T16:30:00Z",
+      "p": {
+        "ph": 0.7567,
+        "pd": 0.1773,
+        "pa": 0.066
+      },
+      "pick_index": 0
+    },
+    {
+      "id": "562020",
+      "h": "Southampton",
+      "a": "Blackburn",
+      "comp": "Championship",
+      "utc": "2026-12-19T15:00:00Z",
+      "p": {
+        "ph": 0.7036,
+        "pd": 0.1871,
+        "pa": 0.1094
+      },
+      "pick_index": 0
     }
   ],
   "results": [
@@ -1006,6 +1045,9 @@
     "558794",
     "567383",
     "564793",
-    "567385"
+    "567385",
+    "560693",
+    "560699",
+    "562020"
   ]
 }
