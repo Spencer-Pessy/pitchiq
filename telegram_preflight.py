@@ -1,4 +1,4 @@
-"""Read-only Telegram bot and destination preflight checks.
+""""Read-only Telegram bot and destination preflight checks.
 
 This verifies credentials, bot identity, destination visibility, and channel/group
 posting permissions without sending a message.
@@ -6,6 +6,8 @@ posting permissions without sending a message.
 import argparse
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -18,8 +20,17 @@ def telegram_call(token, method, params=None):
     if query:
         url += "?" + query
     request = urllib.request.Request(url, headers={"User-Agent": "PitchIQ-Telegram-Preflight/1.0"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        payload = json.load(response)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                payload = json.load(response)
+            break
+        except urllib.error.URLError as exc:
+            # Retry only transient connection failures; authentication and API
+            # errors remain fail-closed and are never treated as success.
+            if attempt == 2 or not isinstance(exc.reason, (ConnectionError, TimeoutError)):
+                raise
+            time.sleep(attempt + 1)
     if not isinstance(payload, dict) or payload.get("ok") is not True:
         description = payload.get("description", "unknown Telegram API error") if isinstance(payload, dict) else "invalid Telegram API response"
         raise RuntimeError(f"Telegram {method} failed: {description}")
@@ -62,3 +73,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+"
