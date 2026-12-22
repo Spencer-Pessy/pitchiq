@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-22T16:46:50.477899+00:00",
-  "overall": "healthy",
+  "checked_at": "2026-12-22T19:37:57.633325+00:00",
+  "overall": "degraded",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
   "workflows": [
@@ -23,35 +23,35 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 63,
+      "age_minutes": 234,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
     {
       "workflow": "telegram-news.yml",
-      "status": "healthy",
+      "status": "failed",
       "last_scheduled_run": {
-        "id": 51052549770,
+        "id": 51151167033,
         "event": "schedule",
-        "created_at": "2026-12-22T12:03:16Z",
+        "created_at": "2026-12-22T19:37:26Z",
         "run_status": "completed",
-        "conclusion": "success"
+        "conclusion": "failure"
       },
       "last_refresh_trigger_run": null,
       "last_execution": {
-        "id": 51052549770,
+        "id": 51151167033,
         "event": "schedule",
-        "created_at": "2026-12-22T12:03:16Z",
+        "created_at": "2026-12-22T19:37:26Z",
         "run_status": "completed",
-        "conclusion": "success"
+        "conclusion": "failure"
       },
-      "age_minutes": 283,
+      "age_minutes": 0,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
     {
       "workflow": "telegram-results.yml",
-      "status": "healthy",
+      "status": "failed",
       "last_scheduled_run": {
         "id": 51113785127,
         "event": "schedule",
@@ -60,20 +60,20 @@
         "conclusion": "success"
       },
       "last_refresh_trigger_run": {
-        "id": 51113227392,
+        "id": 51135617569,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-22T16:43:48Z",
+        "created_at": "2026-12-22T18:25:18Z",
         "run_status": "completed",
-        "conclusion": "success"
+        "conclusion": "failure"
       },
       "last_execution": {
-        "id": 51113785127,
-        "event": "schedule",
-        "created_at": "2026-12-22T16:46:13Z",
+        "id": 51135617569,
+        "event": "workflow_dispatch",
+        "created_at": "2026-12-22T18:25:18Z",
         "run_status": "completed",
-        "conclusion": "success"
+        "conclusion": "failure"
       },
-      "age_minutes": 0,
+      "age_minutes": 72,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
