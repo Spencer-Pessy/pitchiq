@@ -1,4 +1,4 @@
-""""Read-only Telegram bot and destination preflight checks.
+"""Read-only Telegram bot and destination preflight checks.
 
 This verifies credentials, bot identity, destination visibility, and channel/group
 posting permissions without sending a message.
