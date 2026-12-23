@@ -1,20 +1,6 @@
 {
   "version": 1,
-  "pending": [
-    {
-      "id": "567385",
-      "h": "Sporting CP",
-      "a": "Estoril Praia",
-      "comp": "Primeira Liga",
-      "utc": "2026-12-20T00:00:00Z",
-      "p": {
-        "ph": 0.7167,
-        "pd": 0.1836,
-        "pa": 0.0997
-      },
-      "pick_index": 0
-    }
-  ],
+  "pending": [],
   "results": [
     {
       "id": "555083",
@@ -1041,6 +1027,25 @@
       ],
       "actual_index": 2,
       "correct": false
+    },
+    {
+      "id": "567385",
+      "h": "Sporting CP",
+      "a": "Estoril Praia",
+      "comp": "Primeira Liga",
+      "utc": "2026-12-20T00:00:00Z",
+      "p": {
+        "ph": 0.7167,
+        "pd": 0.1836,
+        "pa": 0.0997
+      },
+      "pick_index": 0,
+      "final": [
+        3,
+        1
+      ],
+      "actual_index": 0,
+      "correct": true
     }
   ],
   "sent_ids": [
