@@ -39,6 +39,45 @@
         "pa": 0.6405
       },
       "pick_index": 2
+    },
+    {
+      "id": "562027",
+      "h": "Portsmouth",
+      "a": "Watford",
+      "comp": "Championship",
+      "utc": "2026-12-26T15:00:00Z",
+      "p": {
+        "ph": 0.6302,
+        "pd": 0.2315,
+        "pa": 0.1383
+      },
+      "pick_index": 0
+    },
+    {
+      "id": "560704",
+      "h": "Crystal Palace",
+      "a": "Arsenal",
+      "comp": "Premier League",
+      "utc": "2026-12-27T19:00:00Z",
+      "p": {
+        "ph": 0.1546,
+        "pd": 0.2263,
+        "pa": 0.6191
+      },
+      "pick_index": 2
+    },
+    {
+      "id": "562030",
+      "h": "Wolverhampton",
+      "a": "Swansea",
+      "comp": "Championship",
+      "utc": "2026-12-26T15:00:00Z",
+      "p": {
+        "ph": 0.6034,
+        "pd": 0.23,
+        "pa": 0.1666
+      },
+      "pick_index": 0
     }
   ],
   "results": [
@@ -1146,6 +1185,9 @@
     "560701",
     "567393",
     "567394",
-    "562034"
+    "562034",
+    "562027",
+    "560704",
+    "562030"
   ]
 }
