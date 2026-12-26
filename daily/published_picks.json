@@ -28,32 +28,6 @@
       "pick_index": 0
     },
     {
-      "id": "562034",
-      "h": "Lincoln City",
-      "a": "West Brom",
-      "comp": "Championship",
-      "utc": "2026-12-26T15:00:00Z",
-      "p": {
-        "ph": 0.143,
-        "pd": 0.2165,
-        "pa": 0.6405
-      },
-      "pick_index": 2
-    },
-    {
-      "id": "562027",
-      "h": "Portsmouth",
-      "a": "Watford",
-      "comp": "Championship",
-      "utc": "2026-12-26T15:00:00Z",
-      "p": {
-        "ph": 0.6302,
-        "pd": 0.2315,
-        "pa": 0.1383
-      },
-      "pick_index": 0
-    },
-    {
       "id": "560704",
       "h": "Crystal Palace",
       "a": "Arsenal",
@@ -65,19 +39,6 @@
         "pa": 0.6191
       },
       "pick_index": 2
-    },
-    {
-      "id": "562030",
-      "h": "Wolverhampton",
-      "a": "Swansea",
-      "comp": "Championship",
-      "utc": "2026-12-26T15:00:00Z",
-      "p": {
-        "ph": 0.6034,
-        "pd": 0.23,
-        "pa": 0.1666
-      },
-      "pick_index": 0
     }
   ],
   "results": [
@@ -1125,6 +1086,63 @@
       ],
       "actual_index": 0,
       "correct": true
+    },
+    {
+      "id": "562034",
+      "h": "Lincoln City",
+      "a": "West Brom",
+      "comp": "Championship",
+      "utc": "2026-12-26T15:00:00Z",
+      "p": {
+        "ph": 0.143,
+        "pd": 0.2165,
+        "pa": 0.6405
+      },
+      "pick_index": 2,
+      "final": [
+        0,
+        0
+      ],
+      "actual_index": 1,
+      "correct": false
+    },
+    {
+      "id": "562027",
+      "h": "Portsmouth",
+      "a": "Watford",
+      "comp": "Championship",
+      "utc": "2026-12-26T15:00:00Z",
+      "p": {
+        "ph": 0.6302,
+        "pd": 0.2315,
+        "pa": 0.1383
+      },
+      "pick_index": 0,
+      "final": [
+        4,
+        4
+      ],
+      "actual_index": 1,
+      "correct": false
+    },
+    {
+      "id": "562030",
+      "h": "Wolverhampton",
+      "a": "Swansea",
+      "comp": "Championship",
+      "utc": "2026-12-26T15:00:00Z",
+      "p": {
+        "ph": 0.6034,
+        "pd": 0.23,
+        "pa": 0.1666
+      },
+      "pick_index": 0,
+      "final": [
+        2,
+        2
+      ],
+      "actual_index": 1,
+      "correct": false
     }
   ],
   "sent_ids": [
