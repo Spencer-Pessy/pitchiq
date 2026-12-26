@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T19:43:16.656984+00:00",
+  "checked_at": "2026-12-26T20:26:00.564179+00:00",
   "overall": "healthy",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
@@ -23,7 +23,7 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 294,
+      "age_minutes": 337,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
@@ -31,21 +31,21 @@
       "workflow": "telegram-news.yml",
       "status": "healthy",
       "last_scheduled_run": {
-        "id": 51966621958,
+        "id": 52003896550,
         "event": "schedule",
-        "created_at": "2026-12-26T15:14:52Z",
+        "created_at": "2026-12-26T20:25:25Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_refresh_trigger_run": null,
       "last_execution": {
-        "id": 51966621958,
+        "id": 52003896550,
         "event": "schedule",
-        "created_at": "2026-12-26T15:14:52Z",
+        "created_at": "2026-12-26T20:25:25Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 268,
+      "age_minutes": 0,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
@@ -60,20 +60,20 @@
         "conclusion": "success"
       },
       "last_refresh_trigger_run": {
-        "id": 51989915387,
+        "id": 51999611464,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-26T18:28:26Z",
+        "created_at": "2026-12-26T19:49:18Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_execution": {
-        "id": 51989915387,
+        "id": 51999611464,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-26T18:28:26Z",
+        "created_at": "2026-12-26T19:49:18Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 74,
+      "age_minutes": 36,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
