@@ -26,19 +26,6 @@
         "pa": 0.1052
       },
       "pick_index": 0
-    },
-    {
-      "id": "560704",
-      "h": "Crystal Palace",
-      "a": "Arsenal",
-      "comp": "Premier League",
-      "utc": "2026-12-27T19:00:00Z",
-      "p": {
-        "ph": 0.1546,
-        "pd": 0.2263,
-        "pa": 0.6191
-      },
-      "pick_index": 2
     }
   ],
   "results": [
@@ -1162,6 +1149,25 @@
       ],
       "actual_index": 0,
       "correct": true
+    },
+    {
+      "id": "560704",
+      "h": "Crystal Palace",
+      "a": "Arsenal",
+      "comp": "Premier League",
+      "utc": "2026-12-27T19:00:00Z",
+      "p": {
+        "ph": 0.1546,
+        "pd": 0.2263,
+        "pa": 0.6191
+      },
+      "pick_index": 2,
+      "final": [
+        1,
+        1
+      ],
+      "actual_index": 1,
+      "correct": false
     }
   ],
   "sent_ids": [
