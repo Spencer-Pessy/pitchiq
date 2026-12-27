@@ -39,19 +39,6 @@
         "pa": 0.6191
       },
       "pick_index": 2
-    },
-    {
-      "id": "560703",
-      "h": "Man United",
-      "a": "Nottingham",
-      "comp": "Premier League",
-      "utc": "2026-12-27T16:30:00Z",
-      "p": {
-        "ph": 0.5287,
-        "pd": 0.2332,
-        "pa": 0.2381
-      },
-      "pick_index": 0
     }
   ],
   "results": [
@@ -1156,6 +1143,25 @@
       ],
       "actual_index": 1,
       "correct": false
+    },
+    {
+      "id": "560703",
+      "h": "Man United",
+      "a": "Nottingham",
+      "comp": "Premier League",
+      "utc": "2026-12-27T16:30:00Z",
+      "p": {
+        "ph": 0.5287,
+        "pd": 0.2332,
+        "pa": 0.2381
+      },
+      "pick_index": 0,
+      "final": [
+        2,
+        0
+      ],
+      "actual_index": 0,
+      "correct": true
     }
   ],
   "sent_ids": [
