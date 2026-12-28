@@ -1116,6 +1116,8 @@ async function shareRecord(){
   }catch(_){}
  }
  setInterval(refreshLiveSnapshot,60000);
+ // Keep the visitor's open page current with newly published fixtures and scores.
+ setInterval(()=>{if(document.visibilityState==='visible')window.location.reload()},300000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLiveSnapshot()});
  Promise.all([fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('predictions.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('international.json?'+Date.now()).then(r=>r.ok?r.json():{fixtures:[]}).catch(()=>({fixtures:[]})),fetch('international_ratings.json?'+Date.now()).then(r=>r.ok?r.json():{teams:[]}).catch(()=>({teams:[]})),fetch('daily/published_picks.json?'+Date.now()).then(r=>r.ok?r.json():{results:[]}).catch(()=>({results:[]})),fetch('live.json?'+Date.now()).then(r=>r.ok?r.json():{matches:[]}).catch(()=>({matches:[]})),fetch('details.json?'+Date.now()).then(r=>r.ok?r.json():{matches:{}}).catch(()=>({matches:{}}))]).then(([d,p,i,ir,q,liveFeed,matchDetails])=>{D=d;P=p;I=i||{fixtures:[]};IR=ir||{teams:[]};Q=q||{results:[]};LIVE=liveFeed||{matches:[]};MATCH_DETAILS=matchDetails||{matches:{}};applyLiveFeed();list()}).catch(()=>{
  $('#app').innerHTML='<header><h1>Pitch<span>IQ</span></h1></header><p>No data yet. In your GitHub repository, open the Actions tab, choose “Update data” and tap Run workflow. Then reload this page in a minute.</p>';
