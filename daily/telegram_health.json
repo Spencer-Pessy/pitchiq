@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T09:46:18.382955+00:00",
-  "overall": "healthy",
+  "checked_at": "2026-12-28T17:50:25.889248+00:00",
+  "overall": "degraded",
   "telegram_delivery_verified": false,
   "note": "GitHub scheduled-run and bot-dispatched refresh health only; this does not prove a Telegram message was delivered.",
   "workflows": [
     {
       "workflow": "telegram.yml",
-      "status": "healthy",
+      "status": "stale",
       "last_scheduled_run": {
         "id": 52128455427,
         "event": "schedule",
@@ -23,13 +23,13 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 1112,
+      "age_minutes": 1596,
       "expected_interval_hours": 24,
       "grace_hours": 2
     },
     {
       "workflow": "telegram-news.yml",
-      "status": "healthy",
+      "status": "stale",
       "last_scheduled_run": {
         "id": 52247090198,
         "event": "schedule",
@@ -45,7 +45,7 @@
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 144,
+      "age_minutes": 628,
       "expected_interval_hours": 4,
       "grace_hours": 4
     },
@@ -53,27 +53,27 @@
       "workflow": "telegram-results.yml",
       "status": "healthy",
       "last_scheduled_run": {
-        "id": 52240479268,
+        "id": 52351458582,
         "event": "schedule",
-        "created_at": "2026-12-28T06:34:19Z",
+        "created_at": "2026-12-28T17:49:54Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_refresh_trigger_run": {
-        "id": 52238725167,
+        "id": 52343428973,
         "event": "workflow_dispatch",
-        "created_at": "2026-12-28T06:21:38Z",
+        "created_at": "2026-12-28T17:04:42Z",
         "run_status": "completed",
         "conclusion": "success"
       },
       "last_execution": {
-        "id": 52240479268,
+        "id": 52351458582,
         "event": "schedule",
-        "created_at": "2026-12-28T06:34:19Z",
+        "created_at": "2026-12-28T17:49:54Z",
         "run_status": "completed",
         "conclusion": "success"
       },
-      "age_minutes": 191,
+      "age_minutes": 0,
       "expected_interval_hours": 1,
       "grace_hours": 3
     }
