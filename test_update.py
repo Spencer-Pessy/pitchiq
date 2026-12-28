@@ -117,7 +117,7 @@ class UpdateRequestPacingTests(unittest.TestCase):
     def test_live_scores_refresh_is_recovered_by_explicit_watchdog_dispatch(self):
         live_workflow = Path(".github/workflows/live-scores.yml").read_text(encoding="utf-8")
         update_workflow = Path(".github/workflows/update.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "*/10 * * * *"', live_workflow)
+        self.assertIn('cron: "*/5 * * * *"', live_workflow)
         self.assertIn("actions: write", update_workflow)
         self.assertIn("gh workflow run pipeline-watchdog.yml --ref main", update_workflow)
         self.assertIn("gh workflow run pipeline-watchdog.yml --ref main", live_workflow)
