@@ -1,59 +1,6 @@
 {
   "version": 1,
-  "pending": [
-    {
-      "id": "567393",
-      "h": "Casa Pia",
-      "a": "Famalicão",
-      "comp": "Primeira Liga",
-      "utc": "2026-12-27T00:00:00Z",
-      "p": {
-        "ph": 0.081,
-        "pd": 0.1742,
-        "pa": 0.7448
-      },
-      "pick_index": 2
-    },
-    {
-      "id": "562045",
-      "h": "Birmingham",
-      "a": "Cardiff",
-      "comp": "Championship",
-      "utc": "2026-12-29T20:00:00Z",
-      "p": {
-        "ph": 0.6873,
-        "pd": 0.1929,
-        "pa": 0.1198
-      },
-      "pick_index": 0
-    },
-    {
-      "id": "562037",
-      "h": "West Brom",
-      "a": "Preston NE",
-      "comp": "Championship",
-      "utc": "2026-12-29T19:45:00Z",
-      "p": {
-        "ph": 0.5921,
-        "pd": 0.2495,
-        "pa": 0.1583
-      },
-      "pick_index": 0
-    },
-    {
-      "id": "562042",
-      "h": "Norwich",
-      "a": "Charlton",
-      "comp": "Championship",
-      "utc": "2026-12-29T19:45:00Z",
-      "p": {
-        "ph": 0.583,
-        "pd": 0.235,
-        "pa": 0.182
-      },
-      "pick_index": 0
-    }
-  ],
+  "pending": [],
   "results": [
     {
       "id": "555083",
@@ -1210,6 +1157,82 @@
       "final": [
         3,
         1
+      ],
+      "actual_index": 0,
+      "correct": true
+    },
+    {
+      "id": "567393",
+      "h": "Casa Pia",
+      "a": "Famalicão",
+      "comp": "Primeira Liga",
+      "utc": "2026-12-27T00:00:00Z",
+      "p": {
+        "ph": 0.081,
+        "pd": 0.1742,
+        "pa": 0.7448
+      },
+      "pick_index": 2,
+      "final": [
+        2,
+        2
+      ],
+      "actual_index": 1,
+      "correct": false
+    },
+    {
+      "id": "562045",
+      "h": "Birmingham",
+      "a": "Cardiff",
+      "comp": "Championship",
+      "utc": "2026-12-29T20:00:00Z",
+      "p": {
+        "ph": 0.6873,
+        "pd": 0.1929,
+        "pa": 0.1198
+      },
+      "pick_index": 0,
+      "final": [
+        3,
+        4
+      ],
+      "actual_index": 2,
+      "correct": false
+    },
+    {
+      "id": "562037",
+      "h": "West Brom",
+      "a": "Preston NE",
+      "comp": "Championship",
+      "utc": "2026-12-29T19:45:00Z",
+      "p": {
+        "ph": 0.5921,
+        "pd": 0.2495,
+        "pa": 0.1583
+      },
+      "pick_index": 0,
+      "final": [
+        0,
+        6
+      ],
+      "actual_index": 2,
+      "correct": false
+    },
+    {
+      "id": "562042",
+      "h": "Norwich",
+      "a": "Charlton",
+      "comp": "Championship",
+      "utc": "2026-12-29T19:45:00Z",
+      "p": {
+        "ph": 0.583,
+        "pd": 0.235,
+        "pa": 0.182
+      },
+      "pick_index": 0,
+      "final": [
+        1,
+        0
       ],
       "actual_index": 0,
       "correct": true
