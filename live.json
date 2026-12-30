@@ -1,1 +1,1 @@
-{"provider": "SportAPI", "updated": "2026-12-30T08:16:34.490238+00:00", "fixtures_returned": 18, "status_counts": {"SCHEDULED": 18}, "active_statuses": ["HT", "LIVE"], "count": 0, "matches": [], "requests_used": 1, "daily_requests_remaining": "981", "monthly_requests_remaining": "6262"}
+{"provider": "SportAPI", "updated": "2026-12-30T08:40:53.645473+00:00", "fixtures_returned": 18, "status_counts": {"SCHEDULED": 18}, "active_statuses": ["HT", "LIVE"], "count": 0, "matches": [], "requests_used": 1, "daily_requests_remaining": "980", "monthly_requests_remaining": "6261"}
